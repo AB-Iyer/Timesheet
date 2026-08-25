@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KALO Engage — Master Build Specification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12161C;
+  --ink-soft:#4A545F;
+  --paper:#F6F7F5;
+  --card:#FFFFFF;
+  --rule:#DBDFE3;
+  --rule-strong:#B8BFC6;
+  --blueprint:#14508C;
+  --agent:#0F7A6C;
+  --must:#A3301F;
+  --amber:#9A6710;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15.5px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+/* ---------- masthead ---------- */
+.mast{
+  border-bottom:2px solid var(--ink);
+  background:
+    repeating-linear-gradient(90deg,transparent 0 39px,rgba(20,80,140,.05) 39px 40px),
+    var(--card);
+}
+.mast-inner{max-width:var(--max);margin:0 auto;padding:44px 28px 34px}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--blueprint);margin:0 0 18px;
+}
+h1{
+  font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;
+  font-weight:800;font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.02;
+  letter-spacing:-.025em;margin:0 0 6px;
+}
+.subtitle{
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:400;
+  font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--ink-soft);margin:0 0 26px;max-width:62ch;
+}
+.meta{
+  display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--rule);
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;
+}
+.meta div{padding:11px 22px 11px 0;margin-right:22px;border-right:1px solid var(--rule);}
+.meta div:last-child{border-right:0}
+.meta b{display:block;color:var(--ink-soft);font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:10px;margin-bottom:3px}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:236px 1fr;gap:52px;max-width:var(--max);margin:0 auto;padding:0 28px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:34px 0 60px;font-size:13px}
+nav.toc p{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 12px}
+nav.toc a{display:block;padding:5px 0 5px 12px;color:var(--ink-soft);text-decoration:none;border-left:2px solid var(--rule);line-height:1.4}
+nav.toc a:hover,nav.toc a:focus{color:var(--blueprint);border-left-color:var(--blueprint);background:rgba(20,80,140,.045)}
+nav.toc a .n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--rule-strong);margin-right:7px}
+main{padding:34px 0 100px;min-width:0}
+
+/* ---------- sections ---------- */
+section{margin:0 0 58px;scroll-margin-top:20px}
+.sec-head{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:22px}
+.sec-num{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--blueprint);display:block;margin-bottom:6px}
+h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.72rem;letter-spacing:-.018em;margin:0;line-height:1.16}
+h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1.12rem;margin:30px 0 10px;letter-spacing:-.01em}
+h4{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:22px 0 8px;font-weight:600}
+p{margin:0 0 13px;max-width:76ch}
+ul,ol{margin:0 0 14px;padding-left:20px;max-width:76ch}
+li{margin-bottom:6px}
+a{color:var(--blueprint)}
+code{font-family:"IBM Plex Mono",monospace;font-size:.865em;background:rgba(18,22,28,.06);padding:1.5px 5px;border-radius:3px}
+strong{font-weight:600}
+
+/* ---------- tables ---------- */
+.tbl{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:13.6px;background:var(--card);border:1px solid var(--rule)}
+.tbl th{
+  text-align:left;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);font-weight:600;
+  padding:9px 12px;border-bottom:1.5px solid var(--rule-strong);vertical-align:bottom;background:#FCFCFB;
+}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ---------- chips ---------- */
+.id{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;color:var(--blueprint);white-space:nowrap}
+.p{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.08em;padding:2px 6px;border-radius:3px;white-space:nowrap;border:1px solid}
+.p-m{color:var(--must);border-color:rgba(163,48,31,.35);background:rgba(163,48,31,.07)}
+.p-s{color:var(--amber);border-color:rgba(154,103,16,.35);background:rgba(154,103,16,.08)}
+.p-c{color:var(--ink-soft);border-color:var(--rule-strong);background:rgba(18,22,28,.04)}
+.ph{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-soft);white-space:nowrap}
+
+/* ---------- callouts ---------- */
+.note{border-left:3px solid var(--blueprint);background:rgba(20,80,140,.05);padding:14px 18px;margin:16px 0;font-size:14.2px}
+.note.warn{border-left-color:var(--must);background:rgba(163,48,31,.05)}
+.note.ai{border-left-color:var(--agent);background:rgba(15,122,108,.06)}
+.note p:last-child{margin-bottom:0}
+.note b{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.note.warn b{color:var(--must)} .note b{color:var(--blueprint)} .note.ai b{color:var(--agent)}
+
+/* ---------- diagram ---------- */
+pre.dia{
+  font-family:"IBM Plex Mono",monospace;font-size:11.6px;line-height:1.5;
+  background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--blueprint);
+  padding:18px;overflow-x:auto;margin:14px 0 20px;color:var(--ink);
+}
+
+/* ---------- phase spine (real sequence → numbering earns its place) ---------- */
+.phases{border-top:1px solid var(--rule);margin:14px 0 20px}
+.phase{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.phase .idx{font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600;color:var(--rule-strong);line-height:1}
+.phase h5{font-family:"Bricolage Grotesque",sans-serif;font-size:1.02rem;margin:0 0 5px;font-weight:600}
+.phase p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+/* ---------- footer ---------- */
+footer{border-top:2px solid var(--ink);padding:26px 0 60px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-soft)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:0}
+  nav.toc{position:static;max-height:none;border-bottom:1px solid var(--rule);padding-bottom:20px}
+  nav.toc a{display:inline-block;border-left:0;border-bottom:2px solid var(--rule);margin:0 8px 6px 0;padding:4px 0}
+}
+@media print{
+  nav.toc{display:none}
+  .shell{grid-template-columns:1fr;padding:0}
+  body{background:#fff;font-size:10.5pt}
+  section{page-break-inside:auto}
+  .sec-head{page-break-after:avoid}
+  .tbl{font-size:9pt}
+}
+a:focus-visible{outline:2px solid var(--blueprint);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-inner">
+    <p class="eyebrow">Kalo Tech Studio · Master Build Specification</p>
+    <h1>KALO Engage</h1>
+    <p class="subtitle">Agentic marketing platform. Unified customer data, AI agents that create and run campaigns, and two-way conversations across email, WhatsApp, and SMS — built entirely on open-source software with self-hosted Ollama.</p>
+    <div class="meta">
+      <div><b>Document</b>Master Build Spec v0.1</div>
+      <div><b>Combines</b>BRD + PRD + Tech Stack</div>
+      <div><b>AI runtime</b>Ollama (self-hosted)</div>
+      <div><b>Licence cost</b>₹0 — all open source</div>
+      <div><b>Status</b>Draft for build</div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <a href="#s0"><span class="n">00</span>How to build from this</a>
+  <a href="#s1"><span class="n">01</span>Product overview</a>
+  <a href="#s2"><span class="n">02</span>Business context</a>
+  <a href="#s3"><span class="n">03</span>Scope</a>
+  <a href="#s4"><span class="n">04</span>Personas &amp; stories</a>
+  <a href="#s5"><span class="n">05</span>Architecture</a>
+  <a href="#s6"><span class="n">06</span>Technology stack</a>
+  <a href="#s7"><span class="n">07</span>AI layer &amp; Ollama</a>
+  <a href="#s8"><span class="n">08</span>Functional requirements</a>
+  <a href="#s9"><span class="n">09</span>AI agent specs</a>
+  <a href="#s10"><span class="n">10</span>Non-functional reqs</a>
+  <a href="#s11"><span class="n">11</span>Data model</a>
+  <a href="#s12"><span class="n">12</span>Build sequence</a>
+  <a href="#s13"><span class="n">13</span>Repo &amp; conventions</a>
+  <a href="#s14"><span class="n">14</span>Cost &amp; licensing</a>
+  <a href="#s15"><span class="n">15</span>Open decisions</a>
+  <a href="#s16"><span class="n">16</span>Glossary</a>
+</nav>
+
+<main>
+
+<!-- ============ 00 ============ -->
+<section id="s0">
+  <div class="sec-head"><span class="sec-num">SECTION 00</span><h2>How to build from this document</h2></div>
+
+  <p>This file is the single source of truth for building KALO Engage. It merges the business requirements, product requirements, and finalised technology stack into one specification. Read it in full before writing code.</p>
+
+  <div class="note">
+    <b>Instructions for the coding agent</b>
+    <p>Build <strong>Phase 1 (MVP) only</strong> unless told otherwise. Phases 2–4 are specified so architectural decisions accommodate them, not so they get built now. Every requirement carries an ID (<code>FR-A1</code>), a priority (Must / Should / Could), and a phase. Implement <strong>Must + Phase 1</strong> first. Do not invent features that carry no requirement ID. When a requirement is ambiguous, implement the simplest version that satisfies its acceptance criteria and note the assumption in code comments.</p>
+  </div>
+
+  <h4>Non-negotiable constraints</h4>
+  <ul>
+    <li><strong>All software must be open-source and self-hostable.</strong> No proprietary SaaS in the critical path, no paid APIs, no per-seat licences.</li>
+    <li><strong>All AI inference runs through self-hosted Ollama.</strong> Never call a paid AI API (OpenAI, Anthropic, Gemini, etc.) from application code.</li>
+    <li><strong>Avoid source-available licences</strong> that are not OSI-open — see the watch-list in Section 14. Use Valkey (not Redis), OpenTofu (not Terraform), OpenBao (not Vault), OpenSearch (not Elasticsearch).</li>
+    <li><strong>Consent is enforced at send time</strong>, not just captured. No message dispatches without a valid consent record.</li>
+    <li><strong>Agent output requires human approval</strong> before anything is sent to a real customer.</li>
+    <li><strong>Data residency:</strong> India by default; region must be configurable.</li>
+  </ul>
+
+  <h4>Suggested build order</h4>
+  <ol>
+    <li>Scaffold the repo and <code>docker-compose</code> dev environment (Postgres, ClickHouse, Valkey, Ollama, Temporal, MinIO, Keycloak).</li>
+    <li>Implement the data model and CDP ingest → identity resolution → unified profile (Module A).</li>
+    <li>Build the consent service and enforce it in the send path before any channel work ships.</li>
+    <li>Rule-based segmentation (Module B), then layer the natural-language segmentation agent on top.</li>
+    <li>Channel adapters behind a provider abstraction — email first, then WhatsApp, then SMS (Module D).</li>
+    <li>Journey engine on Temporal (Module C), wiring channels as journey steps.</li>
+    <li>Campaign Agent (AR-2) with approval gates and Langfuse tracing.</li>
+    <li>Analytics and attributed-revenue reporting (Module H).</li>
+    <li>RBAC, audit logging, and admin (Module J) — hardened, not deferred.</li>
+  </ol>
+</section>
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">SECTION 01</span><h2>Product overview</h2></div>
+
+  <p><strong>Vision.</strong> KALO Engage lets a small marketing team operate like a large one. It unifies customer data into one real-time profile and puts AI agents to work — creating campaigns, building audiences, running two-way conversations, personalising every message, and optimising performance — while the marketer sets strategy and guardrails.</p>
+
+  <p><strong>Product principle.</strong> <em>The marketer defines the goal; agents do the work; humans stay in control through approvals and guardrails.</em></p>
+
+  <h4>The three shifts the product sells</h4>
+  <ol>
+    <li><strong>One-way → two-way.</strong> Replace "do-not-reply" broadcasts with real conversations on every channel.</li>
+    <li><strong>Finite → infinite personalisation.</strong> Move past segment-level messaging to adaptive 1:1 content generated per individual.</li>
+    <li><strong>Capacity-constrained → an agency of agents.</strong> AI agents extend team capacity across campaign setup, orchestration, analysis, and engagement.</li>
+  </ol>
+
+  <h4>Goals</h4>
+  <ul>
+    <li>Single real-time customer profile from any source.</li>
+    <li>Natural-language audience building, no SQL required.</li>
+    <li>WhatsApp-native multi-channel engagement (email, SMS, WhatsApp, web, push).</li>
+    <li>AI agents that create and optimise campaigns end to end.</li>
+    <li>Two-way conversational engagement with human escalation.</li>
+    <li>1:1 personalisation, loyalty, analytics, and ad activation over successive phases.</li>
+    <li>DPDP-compliant and India-resident by default.</li>
+  </ul>
+
+  <h4>Non-goals</h4>
+  <ul>
+    <li>Not a CRM or sales-force automation replacement — integrate with existing CRMs.</li>
+    <li>Not a commerce storefront or checkout — integrate, don't build.</li>
+    <li>Not a creative-design suite.</li>
+    <li>Not an ad network.</li>
+    <li>Not an on-premise product (self-hosted by KTS, not shipped to customer datacentres).</li>
+  </ul>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">SECTION 02</span><h2>Business context</h2></div>
+
+  <h3>Market problem</h3>
+  <p>Mid-market and growth businesses, especially in India, face five compounding problems:</p>
+  <ul>
+    <li><strong>Fragmented customer data</strong> across web, app, POS, WhatsApp, ads, and CRM — no single view.</li>
+    <li><strong>One-way marketing</strong> that customers increasingly ignore, while expecting conversational engagement (particularly on WhatsApp).</li>
+    <li><strong>Capacity constraints</strong> — small teams can't personalise or run always-on campaigns manually.</li>
+    <li><strong>Enterprise tools priced out of reach</strong> — category leaders start around $1,500–3,250 per org per month before add-ons that run $8k–20k each, and assume email-first, US-residency defaults.</li>
+    <li><strong>Weak measurement</strong> — no reliable link between marketing activity and revenue.</li>
+  </ul>
+
+  <h3>Why now</h3>
+  <ul>
+    <li>Agentic AI makes autonomous campaign creation, segmentation, and optimisation viable.</li>
+    <li>WhatsApp Business API is mainstream for commerce and support in India.</li>
+    <li>India's DPDP Act 2023 is driving demand for compliant, India-resident customer-data platforms.</li>
+    <li>First-party data is becoming the advertising foundation as third-party cookies decline.</li>
+  </ul>
+
+  <h3>Business objectives</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Objective</th><th>Target (illustrative, first 18 months post-GA)</th></tr></thead>
+    <tbody>
+      <tr><td class="id">BO-1</td><td>Launch a sellable MVP</td><td>Phase 1 GA within roadmap window</td></tr>
+      <tr><td class="id">BO-2</td><td>Establish India mid-market foothold</td><td>Named reference customers across ≥3 verticals</td></tr>
+      <tr><td class="id">BO-3</td><td>Prove agentic value</td><td>Measurable reduction in idea→live campaign time vs. manual baseline</td></tr>
+      <tr><td class="id">BO-4</td><td>Recurring revenue</td><td>Predictable ARR from tiered subscriptions + usage credits</td></tr>
+      <tr><td class="id">BO-5</td><td>Defensible data moat</td><td>Unified profiles that compound in value per customer</td></tr>
+      <tr><td class="id">BO-6</td><td>Compliance by default</td><td>DPDP-compliant, India-resident handling from day one</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Commercial model (illustrative — validate before committing)</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Tier</th><th>Target</th><th>Includes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Start</strong></td><td>SMB</td><td>CDP-lite, email + WhatsApp, basic journeys, 1 AI agent, basic analytics</td></tr>
+      <tr><td><strong>Grow</strong></td><td>Mid-market</td><td>Full CDP, all channels, advanced journeys, personalisation, campaign + segmentation agents, standard analytics</td></tr>
+      <tr><td><strong>Scale</strong></td><td>Upper mid-market</td><td>Everything in Grow + conversational agents, loyalty, attribution, ad activation, predictive scoring</td></tr>
+      <tr><td><strong>Credits</strong></td><td>All tiers</td><td>Usage-based: WhatsApp/SMS/email sends, AI-agent actions, extra storage</td></tr>
+    </tbody>
+  </table></div>
+  <p>Pricing principles: per-org base plus consumption credits for channels and AI; transparent INR pricing; annual contracts with a monthly option at Start; priced well below enterprise incumbents. Actual price points follow cost modelling — messaging pass-through and AI inference are the COGS drivers.</p>
+
+  <h3>Success metrics</h3>
+  <ul>
+    <li><strong>Product:</strong> idea→live campaign time; % of campaigns AI-assisted; segment build time; deliverability and engagement by channel; attributed revenue per campaign.</li>
+    <li><strong>Business:</strong> paying accounts; logo retention; ARR and net revenue retention; gross margin after messaging/AI costs; CAC payback; credit consumption as expansion revenue.</li>
+    <li><strong>Compliance:</strong> % contacts with valid consent; data-residency compliance rate; audit pass rate.</li>
+  </ul>
+
+  <h3>Risks</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Scope too large for one build</td><td>High</td><td>Strict phasing; MVP first; defer advanced modules</td></tr>
+      <tr><td>Margin erosion from messaging + AI costs</td><td>High</td><td>Usage-credit model passes variable cost through; cost dashboards and per-account caps</td></tr>
+      <tr><td>Incumbent moves down-market</td><td>Medium</td><td>Compete on India-first, WhatsApp-native, price, speed-to-value</td></tr>
+      <tr><td>DPDP non-compliance</td><td>High</td><td>Compliance by design; consent engine; India residency default; audits</td></tr>
+      <tr><td>Deliverability / spam reputation</td><td>Medium</td><td>Consent enforcement, frequency capping, send-time optimisation, IP warm-up</td></tr>
+      <tr><td>Agent errors (off-brand or wrong output)</td><td>Medium</td><td>Human-in-the-loop approvals, brand guardrails, review gates</td></tr>
+      <tr><td>WhatsApp / ad-platform policy dependency</td><td>Medium</td><td>Multi-BSP capable abstraction; never WhatsApp-only</td></tr>
+      <tr><td>GPU cost and availability for Ollama</td><td>Medium</td><td>Start with 7–14B quantised models; scale hardware with demand</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">SECTION 03</span><h2>Scope</h2></div>
+
+  <h4>In scope (across all phases)</h4>
+  <p>Unified customer data platform; audience segmentation including natural language; email, SMS, WhatsApp, web, and mobile-push channels; journey and automation engine; AI agents for campaign creation, segmentation, conversation, and optimisation; personalisation; loyalty, offers and referral; marketing analytics and attribution; first-party ad-audience activation; forms and landing pages; role-based access; DPDP-compliant consent and data residency.</p>
+
+  <h4>Out of scope</h4>
+  <p>Enterprise CRM / sales-force automation; commerce storefront and checkout; creative asset production suite; ad network; on-premise customer deployment.</p>
+
+  <h4>Deferred to later phases</h4>
+  <p>Advanced multi-touch attribution modelling; clean-room partner data collaboration; predictive lifetime-value modelling; outbound B2B SDR agent; enterprise multi-brand partitioning.</p>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">SECTION 04</span><h2>Personas &amp; user stories</h2></div>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Persona</th><th>Role</th><th>Needs</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Meera</strong></td><td>Marketing Manager, mid-market D2C</td><td>Launch campaigns fast, personalise, prove ROI, without a data team</td></tr>
+      <tr><td><strong>Rohan</strong></td><td>Growth / performance marketer</td><td>Audience activation, attribution, optimisation, A/B testing</td></tr>
+      <tr><td><strong>Anjali</strong></td><td>Marketing ops / admin</td><td>Connectors, consent, roles, deliverability, governance</td></tr>
+      <tr><td><strong>Vikram</strong></td><td>SMB owner</td><td>Turnkey, low-effort, WhatsApp-first, affordable</td></tr>
+      <tr><td><strong>Sara</strong></td><td>B2B demand-gen marketer</td><td>Lead scoring, nurture, sales handoff (later phase)</td></tr>
+      <tr><td><strong>Dev</strong></td><td>Customer-side integration developer</td><td>APIs, SDKs, webhooks, data streams</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Core user stories</h4>
+  <ul>
+    <li>As Meera, I describe an audience in plain language and get an activated segment in minutes, so I don't wait on engineering.</li>
+    <li>As Meera, I type a campaign goal and the agent drafts the brief, audience, journey, and channel content for my approval, so I launch in hours.</li>
+    <li>As a customer, I reply to a WhatsApp or email message and get a real, contextual answer, so it feels like a conversation.</li>
+    <li>As Rohan, I see which campaigns and channels drove revenue, so I can reallocate spend.</li>
+    <li>As Anjali, every contact has a consent record and data stays in India, so we're DPDP-compliant.</li>
+    <li>As Vikram, I onboard and send my first WhatsApp campaign the same day with minimal setup.</li>
+  </ul>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">SECTION 05</span><h2>Architecture</h2></div>
+
+  <p>KALO Engage is one product built from layered components. The layering matters: the data foundation must exist before agents can be useful, and consent must be enforced before any channel ships.</p>
+
+<pre class="dia">
+┌──────────────────────────────────────────────────────────────────────────┐
+│  EDGE            Caddy (TLS, reverse proxy)  →  Kong (API gateway)       │
+└──────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────┐
+│  FRONTEND        Next.js + React + Tailwind + shadcn/ui                  │
+│                  React Flow (journeys) · GrapesJS (email/pages)          │
+│                  Apache Superset (dashboards)                            │
+└──────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────┐
+│  APPLICATION     FastAPI services (+ Go workers on hot paths)            │
+│                  Core API · Segmentation · Journeys · Send · Consent     │
+└──────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────┐  ┌───────────────────────────────────────┐
+│  AI LAYER                     │  │  EVENT &amp; WORKFLOW                     │
+│  Ollama  (all inference)      │  │  Kafka / NATS   (event bus)           │
+│  LangGraph  (agents)          │  │  Temporal       (durable journeys)    │
+│  Guardrails AI  (brand rules) │  │  Jitsu / Unomi  (event collection)    │
+│  Langfuse  (tracing + cost)   │  │                                       │
+└───────────────────────────────┘  └───────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────┐
+│  DATA            PostgreSQL + pgvector   profiles, consent, config       │
+│                  ClickHouse              events, analytics               │
+│                  Valkey                  cache, queues                   │
+│                  MinIO                   object storage                  │
+│                  Splink                  identity resolution             │
+└──────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────┐
+│  CHANNELS        Postal/Haraka (email) · Jasmin (SMS) ·                  │
+│                  Meta WhatsApp Cloud API · FCM + Web Push                │
+└──────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────┐
+│  IDENTITY & OPS  Keycloak (SSO) · OpenFGA (RBAC) · OpenBao (secrets)     │
+│                  Prometheus · Grafana · Loki · Tempo · OpenTofu · k3s    │
+└──────────────────────────────────────────────────────────────────────────┘
+</pre>
+
+  <div class="note">
+    <b>Architectural guidance</b>
+    <p>Build a <strong>modular monolith in Python/FastAPI</strong> for the MVP with clean internal module boundaries matching Section 08. Extract Go workers only where send/ingest throughput demands it. Do not start with microservices — the boundaries are specified so the split is cheap later.</p>
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">SECTION 06</span><h2>Technology stack</h2></div>
+
+  <p>Every component below is open-source and free to self-host. Licence noted for each.</p>
+
+  <h3>Frontend</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Concern</th><th>Choice</th><th>Licence</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Web app</td><td>Next.js + React</td><td>MIT</td><td>SSR for landing pages; hireable skillset</td></tr>
+      <tr><td>Styling / UI</td><td>Tailwind CSS + shadcn/ui</td><td>MIT</td><td>Fast, consistent component layer</td></tr>
+      <tr><td>Journey canvas</td><td>React Flow</td><td>MIT</td><td>Purpose-built node/edge editor</td></tr>
+      <tr><td>Email / page builder</td><td>GrapesJS</td><td>BSD</td><td>Drag-and-drop content building</td></tr>
+      <tr><td>Email templating</td><td>MJML</td><td>MIT</td><td>Reliable responsive email HTML</td></tr>
+      <tr><td>Dashboards</td><td>Apache Superset (or Metabase)</td><td>Apache-2.0</td><td>Self-hosted BI</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Backend</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Concern</th><th>Choice</th><th>Licence</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Core services + AI</td><td>Python (FastAPI)</td><td>MIT</td><td>Best agent ecosystem; fast to build</td></tr>
+      <tr><td>High-throughput workers</td><td>Go (add when volume demands)</td><td>BSD</td><td>Send/ingest hot paths</td></tr>
+      <tr><td>API gateway</td><td>Kong (or APISIX)</td><td>Apache-2.0</td><td>Routing, rate limiting, edge auth</td></tr>
+      <tr><td>Reverse proxy / TLS</td><td>Caddy (or Traefik)</td><td>Apache-2.0</td><td>Automatic HTTPS via Let's Encrypt</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Data</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Concern</th><th>Choice</th><th>Licence</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Primary DB</td><td>PostgreSQL + pgvector</td><td>PostgreSQL</td><td>JSONB profiles; vectors in-database</td></tr>
+      <tr><td>Analytics store</td><td>ClickHouse</td><td>Apache-2.0</td><td>Fast event analytics and attribution</td></tr>
+      <tr><td>Vector DB (if scaling)</td><td>Qdrant</td><td>Apache-2.0</td><td>Dedicated vector search beyond pgvector</td></tr>
+      <tr><td>Cache / queues</td><td><strong>Valkey</strong> (not Redis)</td><td>BSD-3</td><td>Open fork; Redis is no longer OSI-open</td></tr>
+      <tr><td>Object storage</td><td>MinIO</td><td>AGPLv3</td><td>S3-compatible, self-hosted</td></tr>
+      <tr><td>Identity resolution</td><td>Splink (or Zingg)</td><td>MIT</td><td>Probabilistic record linkage for profiles</td></tr>
+      <tr><td>Search (optional)</td><td><strong>OpenSearch</strong> (not Elasticsearch)</td><td>Apache-2.0</td><td>Open fork</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Event bus &amp; workflow</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Concern</th><th>Choice</th><th>Licence</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Event streaming</td><td>Kafka (or NATS for lighter ops)</td><td>Apache-2.0</td><td>Real-time ingestion backbone</td></tr>
+      <tr><td>Durable workflows</td><td>Temporal</td><td>MIT</td><td>Long-running journeys with waits, retries, branches</td></tr>
+      <tr><td>Event collection / CDP</td><td>Jitsu or Apache Unomi</td><td>MIT / Apache-2.0</td><td>Cleaner licences than RudderStack</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Channels</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Channel</th><th>Software (free)</th><th>Unavoidable delivery cost</th></tr></thead>
+    <tbody>
+      <tr><td>Email</td><td>Postal or Haraka (self-hosted MTA) + MJML</td><td>Own IPs/infra plus deliverability effort</td></tr>
+      <tr><td>SMS</td><td>Jasmin SMS Gateway or Kannel (SMPP)</td><td>Carrier per-message fees</td></tr>
+      <tr><td>WhatsApp</td><td>Meta WhatsApp Cloud API + integration code</td><td><strong>Meta per-conversation charges</strong></td></tr>
+      <tr><td>Mobile push</td><td>FCM + APNs; Web Push via VAPID</td><td>Free</td></tr>
+      <tr><td>Web / on-site</td><td>Custom JS SDK + Jitsu collector</td><td>Free</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note warn">
+    <b>WhatsApp: use the official API</b>
+    <p>WhatsApp cannot be self-hosted end to end. Unofficial browser-automation libraries violate Meta's terms and will get numbers banned. Use the official Cloud API — it is free to call, but Meta bills per conversation.</p>
+  </div>
+
+  <h3>Identity, access &amp; governance</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Concern</th><th>Choice</th><th>Licence</th></tr></thead>
+    <tbody>
+      <tr><td>Auth / SSO</td><td>Keycloak</td><td>Apache-2.0</td></tr>
+      <tr><td>Fine-grained RBAC</td><td>OpenFGA (or Casbin)</td><td>Apache-2.0</td></tr>
+      <tr><td>Consent / DPDP</td><td>Custom service on PostgreSQL</td><td>—</td></tr>
+      <tr><td>Audit logging</td><td>Append-only Postgres/ClickHouse + Langfuse for agents</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>DevOps &amp; infrastructure</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Concern</th><th>Choice</th><th>Licence</th></tr></thead>
+    <tbody>
+      <tr><td>Containers</td><td>Docker</td><td>Apache-2.0</td></tr>
+      <tr><td>Orchestration</td><td>k3s (small) → Kubernetes (scale)</td><td>Apache-2.0</td></tr>
+      <tr><td>Infrastructure as code</td><td><strong>OpenTofu</strong> (not Terraform)</td><td>MPL-2.0</td></tr>
+      <tr><td>Git + CI/CD</td><td>Forgejo + Woodpecker CI</td><td>MIT / Apache-2.0</td></tr>
+      <tr><td>Container registry</td><td>Harbor</td><td>Apache-2.0</td></tr>
+      <tr><td>Secrets</td><td><strong>OpenBao</strong> (not Vault) or Infisical</td><td>MPL-2.0</td></tr>
+      <tr><td>Observability</td><td>Prometheus + Grafana + Loki + Tempo</td><td>Apache-2.0 / AGPLv3</td></tr>
+      <tr><td>Instrumentation</td><td>OpenTelemetry</td><td>Apache-2.0</td></tr>
+      <tr><td>TLS certificates</td><td>Let's Encrypt via Caddy</td><td>Free</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">SECTION 07</span><h2>AI layer &amp; Ollama</h2></div>
+
+  <div class="note ai">
+    <b>Hard rule</b>
+    <p>All LLM inference runs through self-hosted <strong>Ollama</strong>. Application code must never call a paid AI API. Model selection is configurable per task so models can be swapped without code changes.</p>
+  </div>
+
+  <h3>AI components</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Concern</th><th>Choice</th><th>Licence</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>LLM serving</td><td><strong>Ollama</strong></td><td>MIT</td><td>The chosen AI runtime; simple local model serving</td></tr>
+      <tr><td>Agent orchestration</td><td>LangGraph (+ LangChain / LlamaIndex for RAG)</td><td>MIT</td><td>Controllable, stateful agent workflows</td></tr>
+      <tr><td>Guardrails</td><td>Guardrails AI or NeMo Guardrails</td><td>Apache-2.0</td><td>Enforce brand voice and safety on output (FR-J4)</td></tr>
+      <tr><td>LLM observability</td><td>Langfuse (self-hosted)</td><td>MIT (core)</td><td>Trace every agent action; satisfies AR-NFR1 audit needs</td></tr>
+      <tr><td>Embeddings + vectors</td><td>Ollama embeddings + pgvector (or Qdrant)</td><td>PostgreSQL / Apache-2.0</td><td>RAG, recommendations, semantic segments</td></tr>
+      <tr><td>Scale-out inference</td><td>vLLM (optional, later)</td><td>Apache-2.0</td><td>Only if single-node Ollama throughput caps out</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Model plan by task</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Task</th><th>Model on Ollama</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Agent reasoning / tool use</td><td>Qwen2.5 14B or Llama 3.1 8B</td><td>Strong tool-calling; scale to 70B-class if GPU allows</td></tr>
+      <tr><td>Routing / classification</td><td>Phi-3 or Qwen2.5 3B</td><td>Fast and cheap for high-volume small decisions</td></tr>
+      <tr><td>Content generation</td><td>Llama 3.1 8B or Mistral</td><td>Tuned per brand voice via guardrails</td></tr>
+      <tr><td>Embeddings</td><td>nomic-embed-text or mxbai-embed-large</td><td>Runs on Ollama</td></tr>
+      <tr><td>Conversational replies</td><td>Qwen2.5 or Llama 3.1</td><td>Grounded via RAG plus guardrails</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Hardware guidance</h4>
+  <p>7B–14B quantised models run well on a single <strong>24 GB VRAM GPU</strong>. CPU-only works for development but is too slow for production. For production agent throughput plan a 24–48 GB GPU server; 70B-class models need two high-VRAM GPUs or aggressive quantisation. This GPU cost is the primary unavoidable AI expense.</p>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s8">
+  <div class="sec-head"><span class="sec-num">SECTION 08</span><h2>Functional requirements</h2></div>
+
+  <p>Priority: <span class="p p-m">MUST</span> <span class="p p-s">SHOULD</span> <span class="p p-c">COULD</span> · Phase indicates when to build. Implement Must + Phase 1 first.</p>
+
+  <h3>Module A — Customer Data Platform</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Requirement</th><th>Pri</th><th>Ph</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td class="id">FR-A1</td><td>Ingest from files (CSV), APIs, webhooks, streaming</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>A source connects and data appears in profiles within SLA</td></tr>
+      <tr><td class="id">FR-A2</td><td>Pre-built connectors (web/app SDK, WhatsApp, e-commerce, CRM)</td><td><span class="p p-m">M</span></td><td class="ph">1–2</td><td>≥3 connectors live at MVP, each mapped to unified schema</td></tr>
+      <tr><td class="id">FR-A3</td><td>Identity resolution across email, phone, device, custom IDs</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Duplicate records merge into one profile per configured rules</td></tr>
+      <tr><td class="id">FR-A4</td><td>Real-time unified profile: attributes, events, computed traits</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Profile reflects a new event in near-real-time</td></tr>
+      <tr><td class="id">FR-A5</td><td>Household / account grouping</td><td><span class="p p-s">S</span></td><td class="ph">3</td><td>Related profiles link under a household entity</td></tr>
+      <tr><td class="id">FR-A6</td><td>Consent &amp; preference store per contact per channel</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Every contact has consent state; sends respect it</td></tr>
+      <tr><td class="id">FR-A7</td><td>Computed traits (LTV, engagement score, last purchase)</td><td><span class="p p-s">S</span></td><td class="ph">2</td><td>Traits recalculate on new data and are usable in segments</td></tr>
+      <tr><td class="id">FR-A8</td><td>Connect external warehouses without moving data</td><td><span class="p p-c">C</span></td><td class="ph">4</td><td>Query external source in place; no duplication</td></tr>
+      <tr><td class="id">DR-1</td><td>Unified schema documented and extensible</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Custom attributes/objects added without breaking core</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Module B — Segmentation &amp; audiences</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Requirement</th><th>Pri</th><th>Ph</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td class="id">FR-B1</td><td>Rule-based segment builder (AND/OR, attributes + events)</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Segment built without code; count preview shown</td></tr>
+      <tr><td class="id">FR-B2</td><td>Natural-language segmentation via AI agent</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Prompt → agent proposes attributes → marketer confirms</td></tr>
+      <tr><td class="id">FR-B3</td><td>Real-time segment refresh as behaviour changes</td><td><span class="p p-s">S</span></td><td class="ph">2</td><td>Membership updates automatically on qualifying events</td></tr>
+      <tr><td class="id">FR-B4</td><td>Suppression lists and exclusions</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Excluded contacts never receive the send</td></tr>
+      <tr><td class="id">FR-B5</td><td>Lookalike / high-value audience suggestions</td><td><span class="p p-c">C</span></td><td class="ph">4</td><td>Agent proposes similar audiences from a seed segment</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Module C — Journeys &amp; automation</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Requirement</th><th>Pri</th><th>Ph</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td class="id">FR-C1</td><td>Visual journey builder (triggers, waits, branches, channel steps)</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Multi-step journey built via drag-and-drop; validated before publish</td></tr>
+      <tr><td class="id">FR-C2</td><td>Event and behaviour triggers</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Journey fires on the defined trigger</td></tr>
+      <tr><td class="id">FR-C3</td><td>Cross-channel steps in one journey</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>A single journey sends across email, SMS, WhatsApp</td></tr>
+      <tr><td class="id">FR-C4</td><td>Decision splits and A/B path testing</td><td><span class="p p-s">S</span></td><td class="ph">2</td><td>Contacts routed by rule or random split; results measurable</td></tr>
+      <tr><td class="id">FR-C5</td><td>AI next-best-action step</td><td><span class="p p-s">S</span></td><td class="ph">3</td><td>Agent selects next action from an allowed set per profile</td></tr>
+      <tr><td class="id">FR-C6</td><td>Frequency capping across journeys</td><td><span class="p p-s">S</span></td><td class="ph">2</td><td>Contact cannot exceed configured message frequency</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Module D — Channels &amp; messaging</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Requirement</th><th>Pri</th><th>Ph</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td class="id">FR-D1</td><td>Email: builder, templates, dynamic content, tracking</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Tracked email sends; opens and clicks recorded</td></tr>
+      <tr><td class="id">FR-D2</td><td>WhatsApp: templates, opt-in handling, two-way inbound</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Approved template sends; replies received and logged</td></tr>
+      <tr><td class="id">FR-D3</td><td>SMS: send plus delivery receipts</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>SMS sends with status tracking</td></tr>
+      <tr><td class="id">FR-D4</td><td>Mobile push and in-app via SDK</td><td><span class="p p-c">C</span></td><td class="ph">3</td><td>Push delivered to opted-in app users</td></tr>
+      <tr><td class="id">FR-D5</td><td>Send-time optimisation per recipient</td><td><span class="p p-s">S</span></td><td class="ph">3</td><td>Sends shift to predicted best time per contact</td></tr>
+      <tr><td class="id">FR-D6</td><td>Provider abstraction (multi-BSP / multi-ESP failover)</td><td><span class="p p-s">S</span></td><td class="ph">2</td><td>Switching provider requires no journey rebuild</td></tr>
+      <tr><td class="id">FR-D7</td><td>Deliverability tooling (warm-up, bounce/spam handling)</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Bounces suppressed; reputation metrics visible</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Module E — Personalisation</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Requirement</th><th>Pri</th><th>Ph</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td class="id">FR-E1</td><td>Dynamic content blocks driven by profile data</td><td><span class="p p-m">M</span></td><td class="ph">2</td><td>Message content varies by attribute or segment</td></tr>
+      <tr><td class="id">FR-E2</td><td>Real-time product/content recommendations</td><td><span class="p p-s">S</span></td><td class="ph">2</td><td>Recommendation renders from profile signals</td></tr>
+      <tr><td class="id">FR-E3</td><td>Web personalisation via SDK</td><td><span class="p p-c">C</span></td><td class="ph">3</td><td>Site content adapts to visitor in real time</td></tr>
+      <tr><td class="id">FR-E4</td><td>Predictive next-best-offer selection</td><td><span class="p p-c">C</span></td><td class="ph">3</td><td>Engine selects the offer predicted to convert</td></tr>
+      <tr><td class="id">FR-E5</td><td>Experimentation (A/B, multivariate) with winner surfacing</td><td><span class="p p-s">S</span></td><td class="ph">3</td><td>Test runs, measures, reports a winner</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Module F — Forms &amp; landing pages</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Requirement</th><th>Pri</th><th>Ph</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td class="id">FR-F1</td><td>Form builder with consent capture</td><td><span class="p p-m">M</span></td><td class="ph">2</td><td>Published form writes contact plus consent to the CDP</td></tr>
+      <tr><td class="id">FR-F2</td><td>Landing-page builder, mobile-responsive</td><td><span class="p p-s">S</span></td><td class="ph">2</td><td>Hosted page publishes and links to a campaign</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Module G — Loyalty, offers &amp; referral</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Requirement</th><th>Pri</th><th>Ph</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td class="id">FR-G1</td><td>Loyalty programmes: points, tiers, rewards, rules</td><td><span class="p p-s">S</span></td><td class="ph">3</td><td>Configure and run a points/tier programme</td></tr>
+      <tr><td class="id">FR-G2</td><td>Personalised offers across channels</td><td><span class="p p-s">S</span></td><td class="ph">3</td><td>Offer delivered from real-time signals</td></tr>
+      <tr><td class="id">FR-G3</td><td>Referral programmes with tracking and incentives</td><td><span class="p p-c">C</span></td><td class="ph">3</td><td>Referral conversions tracked and rewarded</td></tr>
+      <tr><td class="id">FR-G4</td><td>Loyalty events trigger journeys</td><td><span class="p p-s">S</span></td><td class="ph">3</td><td>Tier upgrade or points milestone triggers a journey</td></tr>
+      <tr><td class="id">FR-G5</td><td>Custom reward currencies (points, cash-back, vouchers)</td><td><span class="p p-c">C</span></td><td class="ph">3</td><td>Programme supports non-points models</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Module H — Analytics &amp; attribution</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Requirement</th><th>Pri</th><th>Ph</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td class="id">FR-H1</td><td>Campaign performance dashboards</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Sends, opens, clicks, conversions visible per campaign/channel</td></tr>
+      <tr><td class="id">FR-H2</td><td>Conversational analytics (plain-language questions)</td><td><span class="p p-s">S</span></td><td class="ph">3</td><td>Query returns a sourced answer</td></tr>
+      <tr><td class="id">FR-H3</td><td>Multi-touch attribution</td><td><span class="p p-c">C</span></td><td class="ph">4</td><td>Revenue attributed across touchpoints by model</td></tr>
+      <tr><td class="id">FR-H4</td><td>Revenue / ROI reporting tied to campaigns</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Attributed revenue shown per campaign</td></tr>
+      <tr><td class="id">FR-H5</td><td>Exportable reports and scheduled digests</td><td><span class="p p-s">S</span></td><td class="ph">2</td><td>Reports export or schedule to email/Slack</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Module I — Advertising activation</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Requirement</th><th>Pri</th><th>Ph</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td class="id">FR-I1</td><td>Push first-party audiences to Meta/Google and others</td><td><span class="p p-c">C</span></td><td class="ph">4</td><td>Consented segment activates on the ad platform</td></tr>
+      <tr><td class="id">FR-I2</td><td>Suppression (exclude buyers, open service cases)</td><td><span class="p p-c">C</span></td><td class="ph">4</td><td>Excluded contacts not targeted with ads</td></tr>
+      <tr><td class="id">FR-I3</td><td>Server-side conversion signal forwarding</td><td><span class="p p-c">C</span></td><td class="ph">4+</td><td>Conversions sent without third-party cookies</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Module J — Platform, admin &amp; governance</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Requirement</th><th>Pri</th><th>Ph</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td class="id">FR-J1</td><td>Role-based access control</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Roles restrict features and data appropriately</td></tr>
+      <tr><td class="id">FR-J2</td><td>Audit logs of user and agent actions</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Every sensitive action logged and reviewable</td></tr>
+      <tr><td class="id">FR-J3</td><td>Approval workflows for agent output</td><td><span class="p p-m">M</span></td><td class="ph">1</td><td>Agent-generated sends require approval before dispatch</td></tr>
+      <tr><td class="id">FR-J4</td><td>Brand guardrails applied to agent output</td><td><span class="p p-m">M</span></td><td class="ph">2</td><td>Output conforms to configured brand rules</td></tr>
+      <tr><td class="id">FR-J5</td><td>Multi-brand / business-unit partitioning</td><td><span class="p p-c">C</span></td><td class="ph">4</td><td>Brands isolated within one account</td></tr>
+      <tr><td class="id">FR-J6</td><td>Public APIs, webhooks, SDKs</td><td><span class="p p-m">M</span></td><td class="ph">1–2</td><td>Documented API covers core objects and events</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="s9">
+  <div class="sec-head"><span class="sec-num">SECTION 09</span><h2>AI agent specifications</h2></div>
+
+  <p>All agents run under human-in-the-loop approval by default, respect brand guardrails, log every action to Langfuse, and execute inference on Ollama.</p>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Agent</th><th>Ph</th><th>What it does</th><th>Guardrails</th></tr></thead>
+    <tbody>
+      <tr><td class="id">AR-1</td><td><strong>Segmentation Agent</strong></td><td class="ph">1</td><td>Converts plain-language prompts into precise segments over unified data</td><td>Preview and confirm before activation</td></tr>
+      <tr><td class="id">AR-2</td><td><strong>Campaign Agent</strong></td><td class="ph">1</td><td>From a goal prompt, drafts brief, audience, journey, and channel content</td><td>Marketer approves each artifact</td></tr>
+      <tr><td class="id">AR-3</td><td><strong>Conversational Agent</strong></td><td class="ph">2</td><td>Handles inbound replies across email, WhatsApp, SMS, web with context</td><td>Scoped to brand knowledge; human escalation path</td></tr>
+      <tr><td class="id">AR-4</td><td><strong>Personalisation Agent</strong></td><td class="ph">3</td><td>Selects content, offer, or recommendation per profile in real time</td><td>Bounded to approved content and offer sets</td></tr>
+      <tr><td class="id">AR-5</td><td><strong>Optimisation Agent</strong></td><td class="ph">3–4</td><td>Monitors performance, flags or pauses underperformers, recommends reallocation</td><td>Acts only within marketer-set thresholds</td></tr>
+      <tr><td class="id">AR-6</td><td><strong>Insights Agent</strong></td><td class="ph">3</td><td>Answers analytics questions in natural language with sources</td><td>Read-only; must cite data</td></tr>
+      <tr><td class="id">AR-7</td><td><strong>B2B SDR / Nurture Agent</strong></td><td class="ph">4</td><td>Qualifies inbound leads, nurtures, books meetings, hands to sales</td><td>CRM sync; approval on outreach templates</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Agent non-functional requirements</h4>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+    <tbody>
+      <tr><td class="id">AR-NFR1</td><td>Every agent action is attributable, logged, and reversible where applicable</td></tr>
+      <tr><td class="id">AR-NFR2</td><td>Agents operate only on data the account is permitted to use (consent-aware)</td></tr>
+      <tr><td class="id">AR-NFR3</td><td>Configurable autonomy level per agent: suggest-only → act-within-limits</td></tr>
+      <tr><td class="id">AR-NFR4</td><td>Cost of agent actions metered against usage credits</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="sec-head"><span class="sec-num">SECTION 10</span><h2>Non-functional requirements</h2></div>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>ID</th><th>Category</th><th>Requirement</th></tr></thead>
+    <tbody>
+      <tr><td class="id">NFR-1</td><td>Performance</td><td>Profile updates reflected near-real-time; segment counts return quickly at scale</td></tr>
+      <tr><td class="id">NFR-2</td><td>Scalability</td><td>Handle high message volume and large contact bases without degradation</td></tr>
+      <tr><td class="id">NFR-3</td><td>Availability</td><td>High uptime target for send and ingest; graceful degradation</td></tr>
+      <tr><td class="id">NFR-4</td><td>Security</td><td>Encryption in transit and at rest; secrets management; least privilege</td></tr>
+      <tr><td class="id">NFR-5</td><td>Compliance</td><td>DPDP Act 2023 — consent, purpose limitation, data-principal rights, breach handling; extensible to GDPR</td></tr>
+      <tr><td class="id">NFR-6</td><td>Data residency</td><td>India-resident by default; configurable region</td></tr>
+      <tr><td class="id">NFR-7</td><td>Reliability</td><td>Idempotent sends; retry with back-off; no duplicate delivery on retry</td></tr>
+      <tr><td class="id">NFR-8</td><td>Observability</td><td>Metrics, logs, traces; cost dashboards for messaging and AI inference</td></tr>
+      <tr><td class="id">NFR-9</td><td>Deliverability</td><td>Reputation management, throttling, warm-up, bounce and complaint handling</td></tr>
+      <tr><td class="id">NFR-10</td><td>Extensibility</td><td>Modular services; API-first; new channels and agents without core rewrite</td></tr>
+      <tr><td class="id">NFR-11</td><td>Accessibility &amp; i18n</td><td>Responsive UI; multi-language content with India languages prioritised</td></tr>
+      <tr><td class="id">NFR-12</td><td>Cost control</td><td>Per-account metering and caps on messaging and AI spend</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <div class="sec-head"><span class="sec-num">SECTION 11</span><h2>Data model</h2></div>
+
+  <p>Core objects. The schema must be extensible so customers can add custom attributes and objects without breaking core (DR-1).</p>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Object</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>Person / Profile</code></td><td>The unified customer record</td></tr>
+      <tr><td><code>Identity</code></td><td>Email, phone, device, custom IDs linked to a profile</td></tr>
+      <tr><td><code>Consent</code></td><td>Per channel and per purpose; enforced at send time</td></tr>
+      <tr><td><code>Event</code></td><td>Behavioural and transactional events</td></tr>
+      <tr><td><code>Segment</code></td><td>Audience definition, rule-based or agent-generated</td></tr>
+      <tr><td><code>Campaign</code></td><td>A marketing initiative grouping journeys and sends</td></tr>
+      <tr><td><code>Journey</code></td><td>Multi-step cross-channel flow definition</td></tr>
+      <tr><td><code>Message / Send</code></td><td>An individual dispatch with status and tracking</td></tr>
+      <tr><td><code>Channel</code></td><td>Channel configuration and provider binding</td></tr>
+      <tr><td><code>LoyaltyMember / Programme</code></td><td>Loyalty membership, tier, points balance</td></tr>
+      <tr><td><code>Offer</code></td><td>Promotion definition and eligibility</td></tr>
+      <tr><td><code>Attribution / Conversion</code></td><td>Revenue events linked to touchpoints</td></tr>
+      <tr><td><code>Account / Household</code></td><td>Grouping of related profiles</td></tr>
+      <tr><td><code>User / Role</code></td><td>Platform users and RBAC assignments</td></tr>
+      <tr><td><code>AuditLog</code></td><td>Append-only record of user and agent actions</td></tr>
+      <tr><td><code>UsageCredit</code></td><td>Metering for messaging and AI-agent consumption</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <div class="sec-head"><span class="sec-num">SECTION 12</span><h2>Build sequence</h2></div>
+
+  <p>Four phases in strict order. Each phase is shippable on its own.</p>
+
+  <div class="phases">
+    <div class="phase">
+      <div class="idx">01</div>
+      <div>
+        <h5>MVP — unified data, core channels, first agents</h5>
+        <p>CDP (Module A), segmentation including natural language (B), journeys (C), email + WhatsApp + SMS (D), analytics basics (H1, H4), governance (J1–J3, J6), Segmentation and Campaign agents (AR-1, AR-2), consent and DPDP enforcement.</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="idx">02</div>
+      <div>
+        <h5>Engage — personalisation, conversation, capture</h5>
+        <p>Personalisation (E1–E2), forms and landing pages (F), Conversational Agent (AR-3), real-time segments (B3), A/B testing (C4), brand guardrails (J4), reporting exports (H5).</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="idx">03</div>
+      <div>
+        <h5>Grow — retention, measurement, optimisation</h5>
+        <p>Loyalty, offers and referral (G), web personalisation (E3), send-time and frequency optimisation (D5, C6), Optimisation and Insights agents (AR-5, AR-6), conversational analytics (H2), predictive offers (E4).</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="idx">04</div>
+      <div>
+        <h5>Scale — acquisition and enterprise readiness</h5>
+        <p>Ad activation (I), multi-touch attribution (H3), B2B SDR agent (AR-7), multi-brand partitioning (J5), zero-copy warehouse access (A8), lookalike audiences (B5).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>MVP definition of done</b>
+    <p>A marketer can connect a data source, build an audience (including by prompt), create a campaign with the Campaign Agent, run a cross-channel journey across email + WhatsApp + SMS, have consent respected at every send, and see performance plus attributed revenue — with approval gates and audit logging in place.</p>
+  </div>
+
+  <h4>Deployment topology by stage</h4>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Stage</th><th>Topology</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Dev</strong></td><td>Docker Compose on one machine; Ollama with a 7–8B model</td></tr>
+      <tr><td><strong>MVP prod</strong></td><td>k3s on 1–2 GPU servers; Postgres + ClickHouse + Valkey + Kafka + Temporal + Ollama co-located; MinIO for assets</td></tr>
+      <tr><td><strong>Scaled prod</strong></td><td>Kubernetes; separate GPU node pool for Ollama; ClickHouse, Kafka, Temporal clusters; horizontal channel workers; multi-AZ</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <div class="sec-head"><span class="sec-num">SECTION 13</span><h2>Repository &amp; conventions</h2></div>
+
+  <p>Suggested monorepo layout. Module names map directly to Section 08 so requirement IDs trace to code.</p>
+
+<pre class="dia">
+kalo-engage/
+├── apps/
+│   ├── web/                  Next.js marketer UI
+│   └── api/                  FastAPI core service
+├── services/
+│   ├── cdp/                  Module A — ingest, identity, profiles
+│   ├── consent/              Module A — consent store + enforcement
+│   ├── segmentation/         Module B
+│   ├── journeys/             Module C — Temporal workflows
+│   ├── channels/
+│   │   ├── email/            Module D — Postal/Haraka adapter
+│   │   ├── whatsapp/         Module D — Meta Cloud API adapter
+│   │   ├── sms/              Module D — Jasmin/SMPP adapter
+│   │   └── push/             Module D — FCM / Web Push
+│   ├── personalisation/      Module E
+│   ├── loyalty/              Module G
+│   ├── analytics/            Module H — ClickHouse queries
+│   └── adactivation/         Module I
+├── agents/
+│   ├── runtime/              Ollama client, model registry, credit metering
+│   ├── guardrails/           Brand rules + safety policies
+│   ├── segmentation_agent/   AR-1
+│   ├── campaign_agent/       AR-2
+│   ├── conversational_agent/ AR-3
+│   └── ...                   AR-4 … AR-7
+├── packages/
+│   ├── schema/               Shared data model + migrations
+│   ├── sdk-js/               Web/app collection SDK
+│   └── shared/               Auth, logging, tracing utilities
+├── infra/
+│   ├── compose/              Local dev (docker-compose)
+│   ├── k8s/                  k3s / Kubernetes manifests
+│   └── tofu/                 OpenTofu IaC
+└── docs/
+    └── spec/                 This document + ADRs
+</pre>
+
+  <h4>Engineering conventions</h4>
+  <ul>
+    <li><strong>Traceability:</strong> reference requirement IDs in commits and PRs (e.g. <code>feat(cdp): identity resolution [FR-A3]</code>).</li>
+    <li><strong>Config over code:</strong> Ollama model choice, thresholds, and provider bindings live in config, never hardcoded.</li>
+    <li><strong>Consent gate:</strong> a single enforcement point in the send path — no channel adapter may bypass it.</li>
+    <li><strong>Idempotency:</strong> every send carries an idempotency key (NFR-7).</li>
+    <li><strong>Observability from day one:</strong> OpenTelemetry spans on every service; Langfuse traces on every agent call.</li>
+    <li><strong>Migrations:</strong> versioned and reversible; schema changes never break custom attributes (DR-1).</li>
+    <li><strong>Testing:</strong> acceptance criteria in Section 08 are the test cases — write them as integration tests.</li>
+  </ul>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+  <div class="sec-head"><span class="sec-num">SECTION 14</span><h2>Cost reality &amp; licensing</h2></div>
+
+  <div class="note warn">
+    <b>Read before assuming zero cost</b>
+    <p>"Free" applies to <strong>software licensing</strong>, which this stack fully achieves — ₹0 in licences. It does <strong>not</strong> mean zero total cost. The items below are unavoidable regardless of software choice.</p>
+  </div>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Unavoidable cost</th><th>Why it cannot be removed</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Compute / GPU</strong></td><td>The stack must run somewhere; Ollama needs a GPU for usable production latency</td></tr>
+      <tr><td><strong>SMS delivery</strong></td><td>Carriers charge per message — a telecom cost, not software</td></tr>
+      <tr><td><strong>WhatsApp delivery</strong></td><td>Meta charges per conversation. The Cloud API is free to call; messages are billed</td></tr>
+      <tr><td><strong>Email deliverability</strong></td><td>Self-hosting the MTA is free; IP reputation and inbox placement cost infrastructure and effort</td></tr>
+      <tr><td><strong>Ops &amp; maintenance</strong></td><td>Self-hosting trades licence fees for engineering time</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Licensing watch-list</h3>
+  <p>These popular tools are no longer OSI-open. Use the listed forks instead.</p>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Avoid</th><th>Issue</th><th>Use instead</th></tr></thead>
+    <tbody>
+      <tr><td>Redis</td><td>SSPL / RSALv2 since 2024</td><td><strong>Valkey</strong> (BSD)</td></tr>
+      <tr><td>Terraform</td><td>BSL since 2023</td><td><strong>OpenTofu</strong> (MPL-2.0)</td></tr>
+      <tr><td>HashiCorp Vault</td><td>BSL</td><td><strong>OpenBao</strong> (MPL-2.0)</td></tr>
+      <tr><td>Elasticsearch</td><td>SSPL / Elastic licence</td><td><strong>OpenSearch</strong> (Apache-2.0)</td></tr>
+      <tr><td>RudderStack (server)</td><td>Elastic License v2, source-available</td><td><strong>Jitsu</strong> or <strong>Apache Unomi</strong></td></tr>
+      <tr><td>Redpanda</td><td>BSL community edition</td><td><strong>Kafka</strong> or <strong>NATS</strong></td></tr>
+      <tr><td>n8n</td><td>Sustainable-Use, fair-code not OSI</td><td>Temporal + custom (already chosen)</td></tr>
+    </tbody>
+  </table></div>
+
+  <p><strong>AGPL note.</strong> MinIO, Grafana/Loki, Metabase and Zingg are genuinely open-source and free to self-host. AGPL requires sharing modifications if you distribute a modified version as a service — fine for internal use, but get legal sign-off before forking any of them into a distributed product.</p>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15">
+  <div class="sec-head"><span class="sec-num">SECTION 15</span><h2>Open decisions</h2></div>
+
+  <p>Resolve these with engineering before or during Phase 1. Where undecided, the recommended default is noted.</p>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>#</th><th>Decision</th><th>Recommended default</th></tr></thead>
+    <tbody>
+      <tr><td class="id">D-1</td><td>Kafka vs NATS for the event bus</td><td>NATS for MVP simplicity; Kafka at scale</td></tr>
+      <tr><td class="id">D-2</td><td>pgvector vs Qdrant</td><td>Start pgvector; add Qdrant only if vector load grows</td></tr>
+      <tr><td class="id">D-3</td><td>Ollama only vs Ollama + vLLM</td><td>Ollama for all phases; vLLM only if throughput caps out</td></tr>
+      <tr><td class="id">D-4</td><td>Self-hosted MTA vs open-source relay</td><td>Postal, if IP-reputation effort is acceptable</td></tr>
+      <tr><td class="id">D-5</td><td>Modular monolith vs services at MVP</td><td>Modular monolith; split later along Module boundaries</td></tr>
+      <tr><td class="id">D-6</td><td>Which three launch connectors</td><td>Popular e-commerce platform + WhatsApp + one common CRM</td></tr>
+      <tr><td class="id">D-7</td><td>Which WhatsApp BSP and failover strategy</td><td>Official Cloud API direct; abstraction allows BSP later</td></tr>
+      <tr><td class="id">D-8</td><td>Usage-credit unit economics</td><td>Model per-message and per-agent-action cost before pricing</td></tr>
+      <tr><td class="id">D-9</td><td>Depth of DPDP tooling at MVP</td><td>Consent capture, enforcement, and audit at MVP; rights-request automation Phase 2</td></tr>
+      <tr><td class="id">D-10</td><td>Self-serve vs assisted onboarding</td><td>Assisted for early customers; self-serve from Phase 2</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="s16">
+  <div class="sec-head"><span class="sec-num">SECTION 16</span><h2>Glossary</h2></div>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Agentic marketing</strong></td><td>The marketer sets strategy and guardrails; AI agents execute — creating content, building audiences, personalising, optimising</td></tr>
+      <tr><td><strong>CDP</strong></td><td>Customer Data Platform; unifies signals into one real-time profile</td></tr>
+      <tr><td><strong>Identity resolution</strong></td><td>Stitching fragmented records into one person or household</td></tr>
+      <tr><td><strong>Consent engine</strong></td><td>Captures and enforces marketing consent per DPDP</td></tr>
+      <tr><td><strong>Journey</strong></td><td>Automated multi-step cross-channel customer flow</td></tr>
+      <tr><td><strong>Usage credits</strong></td><td>Consumable units for messaging and AI-agent actions</td></tr>
+      <tr><td><strong>DPDP Act</strong></td><td>India's Digital Personal Data Protection Act, 2023</td></tr>
+      <tr><td><strong>BSP</strong></td><td>WhatsApp Business Solution Provider</td></tr>
+      <tr><td><strong>Ollama</strong></td><td>Self-hosted LLM serving runtime — the only inference path in this product</td></tr>
+      <tr><td><strong>Guardrails</strong></td><td>Rules constraining agent output to brand voice, safety, and approved content</td></tr>
+      <tr><td><strong>Zero-copy</strong></td><td>Querying external warehouse data in place without duplication</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>
+  <div>KALO Engage · Master Build Specification v0.1 · Kalo Tech Studio Pvt. Ltd.</div>
+  <div style="margin-top:6px">Combines BRD v0.1, PRD v0.1, and Tech Stack Architecture v0.1. Draft for build — pricing and targets are illustrative pending cost and market validation. All software specified is open-source; licence cost ₹0, total cost is not (see Section 14).</div>
+</footer>
+
+</main>
+</div>
+</body>
+</html>

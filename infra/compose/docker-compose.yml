@@ -1,0 +1,115 @@
+# Local development stack (Section 00, step 1; Section 12 "Dev" topology).
+#
+# Every image here is open-source and self-hostable — no licensed component, and
+# no hosted AI API. Valkey stands in for Redis and OpenSearch for Elasticsearch
+# per the Section 14 watch-list.
+#
+#   docker compose -f infra/compose/docker-compose.yml up -d
+#   docker compose -f infra/compose/docker-compose.yml exec ollama ollama pull llama3.1:8b
+
+name: kalo-engage
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: kalo
+      POSTGRES_PASSWORD: kalo
+      POSTGRES_DB: kalo
+    ports: ["5432:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kalo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Analytics store. Phase 1 reads from Postgres; ClickHouse is here so the
+  # analytics queries can be moved over without changing the dev workflow.
+  clickhouse:
+    image: clickhouse/clickhouse-server:24-alpine
+    environment:
+      CLICKHOUSE_USER: kalo
+      CLICKHOUSE_PASSWORD: kalo
+      CLICKHOUSE_DB: kalo_events
+    ports: ["8123:8123", "9000:9000"]
+    volumes: ["clickhouse-data:/var/lib/clickhouse"]
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+
+  # Valkey, not Redis — Redis is no longer OSI-open (Section 14).
+  valkey:
+    image: valkey/valkey:8-alpine
+    command: ["valkey-server", "--save", "60", "1"]
+    ports: ["6379:6379"]
+    volumes: ["valkey-data:/data"]
+
+  # The only inference runtime in the product (Section 07).
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: ["ollama-models:/root/.ollama"]
+    # Uncomment on a GPU host. CPU-only works for development but is too slow
+    # for production agent throughput (Section 07, hardware guidance).
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: kalo
+      MINIO_ROOT_PASSWORD: kalo-secret
+    ports: ["9002:9000", "9001:9001"]
+    volumes: ["minio-data:/data"]
+
+  # Durable journey workflows. Phase 1 runs the engine in-process against
+  # `journey_runs`; the step functions are written to lift onto Temporal.
+  temporal:
+    image: temporalio/auto-setup:1.25
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: kalo
+      POSTGRES_PWD: kalo
+      POSTGRES_SEEDS: postgres
+    ports: ["7233:7233"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  temporal-ui:
+    image: temporalio/ui:2.31.2
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+    ports: ["8088:8080"]
+    depends_on: [temporal]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: ["start-dev"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports: ["8080:8080"]
+
+  # Agent tracing and cost attribution (Section 07, AR-NFR1).
+  langfuse:
+    image: langfuse/langfuse:2
+    environment:
+      DATABASE_URL: postgresql://kalo:kalo@postgres:5432/kalo
+      NEXTAUTH_URL: http://localhost:3001
+      NEXTAUTH_SECRET: dev-secret-change-me
+      SALT: dev-salt-change-me
+      ENCRYPTION_KEY: 0000000000000000000000000000000000000000000000000000000000000000
+    ports: ["3001:3000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  postgres-data:
+  clickhouse-data:
+  valkey-data:
+  ollama-models:
+  minio-data:
